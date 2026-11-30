@@ -135,7 +135,7 @@ def poner_avisos(html):
 
 def sincronizar():
     """Copia el logo y las imágenes de evolución en tierra de salida/ a static/ cuando hay versiones nuevas."""
-    for sub in ("img", "evolucion", "capas", "exposicion"):
+    for sub in ("img", "evolucion", "capas", "exposicion", "historico"):
         origen = SALIDA / sub
         if not origen.exists():
             continue
@@ -157,7 +157,7 @@ def tablero():
     rev = STATIC / "revisado.json"
     if rev.exists():
         html = html.replace('"generado":"', '"revisado":"' + json.loads(rev.read_text(encoding="utf-8"))["revisado"] + '","generado":"', 1)
-    html = html.replace('"evolucion/', '"app/static/evolucion/').replace('"capas/', '"app/static/capas/').replace('"exposicion/', '"app/static/exposicion/')
+    html = html.replace('"evolucion/', '"app/static/evolucion/').replace('"capas/', '"app/static/capas/').replace('"exposicion/', '"app/static/exposicion/').replace('"historico/', '"app/static/historico/')
     return poner_avisos(html)
 
 
